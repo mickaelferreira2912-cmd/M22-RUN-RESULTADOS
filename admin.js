@@ -1,0 +1,21 @@
+const adminModal=document.querySelector('#admin-modal');
+const fileInput=document.querySelector('#json-file');
+const importStatus=document.querySelector('#import-status');
+const applyImport=document.querySelector('#apply-import');
+const clearResults=document.querySelector('#clear-results');
+const loginButton=document.querySelector('#admin-login-button');
+const logoutButton=document.querySelector('#admin-logout-button');
+let importedResults=null;
+let sessionToken=localStorage.getItem('m22-admin-token');
+const config=window.SUPABASE_CONFIG;
+function closeAdmin(){adminModal.hidden=true;document.body.style.overflow=''}
+function updateSessionUI(){const logged=Boolean(sessionToken);loginButton.hidden=logged;logoutButton.hidden=!logged;document.querySelector('#admin-email').disabled=logged;document.querySelector('#admin-password').disabled=logged;applyImport.disabled=!logged||!importedResults;clearResults.disabled=!logged}
+document.querySelector('#admin-entry').addEventListener('click',()=>{adminModal.hidden=false;document.body.style.overflow='hidden';updateSessionUI();if(sessionToken)importStatus.textContent=`Conectado como ${localStorage.getItem('m22-admin-email')||'organização'}.`});
+document.querySelectorAll('[data-admin-close]').forEach(el=>el.addEventListener('click',closeAdmin));
+loginButton.addEventListener('click',async()=>{const email=document.querySelector('#admin-email').value.trim();const password=document.querySelector('#admin-password').value;if(!email||!password){importStatus.textContent='Informe o e-mail e a senha administrativos.';return}loginButton.disabled=true;importStatus.textContent='Entrando...';try{const response=await fetch(`${config.url}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:config.key,'Content-Type':'application/json'},body:JSON.stringify({email,password})});const data=await response.json();if(!response.ok)throw new Error(data.error_description||'E-mail ou senha inválidos.');sessionToken=data.access_token;localStorage.setItem('m22-admin-token',sessionToken);localStorage.setItem('m22-admin-email',email);importStatus.textContent='Login realizado. Agora selecione o JSON.';updateSessionUI()}catch(err){sessionToken=null;loginButton.disabled=false;importStatus.textContent=err.message}});
+logoutButton.addEventListener('click',()=>{sessionToken=null;localStorage.removeItem('m22-admin-token');localStorage.removeItem('m22-admin-email');importStatus.textContent='Você saiu da área da organização.';updateSessionUI()});
+fileInput.addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data)||!data.length)throw new Error('O JSON precisa ser uma lista com participantes.');const required=['id','nome','peito','categoria','tempo'];if(data.some(r=>required.some(k=>!r[k])))throw new Error('Cada participante precisa ter id, nome, peito, categoria e tempo.');importedResults=data;importStatus.textContent=sessionToken?'Arquivo pronto para substituir.':'Arquivo pronto. Faça login para publicar.';updateSessionUI()}catch(err){importedResults=null;applyImport.disabled=true;importStatus.textContent=err.message}});
+async function callReplace(data,successMessage){const response=await fetch(`${config.url}/rest/v1/rpc/replace_resultados`,{method:'POST',headers:{apikey:config.key,Authorization:`Bearer ${sessionToken}`,'Content-Type':'application/json'},body:JSON.stringify({novos:data})});if(!response.ok)throw new Error(await response.text()||'Falha ao atualizar o Supabase.');localStorage.removeItem('m22-resultados');importStatus.textContent=successMessage;setTimeout(()=>location.reload(),500)}
+applyImport.addEventListener('click',async()=>{if(!importedResults||!sessionToken)return;applyImport.disabled=true;importStatus.textContent='Substituindo resultados...';try{await callReplace(importedResults,'Resultados substituídos para todos. Atualizando...')}catch(err){importStatus.textContent=err.message;updateSessionUI()}});
+clearResults.addEventListener('click',async()=>{if(!sessionToken||!confirm('Apagar todos os resultados publicados?'))return;clearResults.disabled=true;importStatus.textContent='Apagando resultados...';try{await callReplace([],'Resultados apagados. Atualizando...')}catch(err){importStatus.textContent=err.message;updateSessionUI()}});
+updateSessionUI();
