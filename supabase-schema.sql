@@ -6,7 +6,7 @@ create table if not exists public.resultados (
   categoria text not null,
   tempo text not null,
   ritmo text,
-  posicao integer not null
+  posicao integer
 );
 
 alter table public.resultados enable row level security;
