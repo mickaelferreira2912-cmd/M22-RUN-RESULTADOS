@@ -9,6 +9,8 @@ create table if not exists public.resultados (
   posicao integer
 );
 
+alter table public.resultados alter column posicao drop not null;
+
 alter table public.resultados enable row level security;
 
 grant usage on schema public to anon, authenticated;
