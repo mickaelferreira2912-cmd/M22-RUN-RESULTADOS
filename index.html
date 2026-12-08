@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0d3b2e" />
-  <title>Resultados oficiais · Corrida M22 4K</title>
+  <title>Resultados oficiais · Corrida M22 RUN</title>
   <link rel="stylesheet" href="style.css?v=20261207" />
   <style>.logo-image{width:48px;height:48px;object-fit:cover;border-radius:12px}.admin-entry{border:0;background:none;color:#9aaba2;font-size:11px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.admin-help{color:#6b7f76;font-size:13px;line-height:1.5}.admin-login{display:grid;gap:8px;margin:15px 0}.admin-login input{width:100%;border:1px solid #dfe9e2;border-radius:9px;padding:12px;color:#12352b}.file-drop{display:block;border:1px dashed #b9cfba;border-radius:12px;padding:25px;text-align:center;color:#0d3b2e;font-weight:700;font-size:13px;cursor:pointer;background:#f8fcf5}.file-drop input{display:block;width:100%;margin-top:12px;font-size:12px}.import-status{min-height:18px;font-size:12px;color:#628459}</style>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -20,13 +20,13 @@
 <body>
   <div id="site-loading" style="padding:24px;background:#0d3b2e;color:#fff;font:600 16px Arial,sans-serif;text-align:center">Carregando resultados...</div>
   <header class="site-header"><div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="Corrida M22 4K"><img class="logo-image" src="logo-m22.png" alt="Logo Corrida M22" /><span><strong>Corrida M22</strong><small>4K · resultados</small></span></a>
+    <a class="brand" href="#top" aria-label="Corrida M22 RUN"><img class="logo-image" src="logo-m22.png" alt="Logo Corrida M22 RUN" /><span><strong>Corrida M22 RUN</strong><small>resultados oficiais</small></span></a>
     <div class="header-meta"><span>Resultados oficiais</span><span class="dot"></span><span>27 de dezembro de 2026</span></div>
   </div></header>
 
   <main id="top">
     <section class="hero wrap">
-      <div><p class="eyebrow">OBRIGADO POR FAZER PARTE</p><h1>Você correu.<br><em>Você conquistou.</em></h1><p class="hero-copy">Obrigado por ter vindo à Corrida M22 4K. Cada passo fez parte dessa história — agora, encontre seu resultado oficial.</p></div>
+      <div><p class="eyebrow">OBRIGADO POR FAZER PARTE</p><h1>Você correu.<br><em>Você conquistou.</em></h1><p class="hero-copy">Obrigado por ter vindo à Corrida M22 RUN. Cada passo fez parte dessa história — agora, encontre seu resultado oficial.</p></div>
     </section>
     <section class="stats wrap" aria-label="Resumo da corrida"><div class="stat"><span>CONCLUINTES</span><strong id="total-finishers">—</strong><small>corredores</small></div><div class="stat"><span>MELHOR TEMPO</span><strong id="best-time">—</strong><small>classificação geral</small></div><div class="stat"><span>TEMPO MÉDIO</span><strong id="average-time">—</strong><small>dos participantes</small></div></section>
 
@@ -41,7 +41,7 @@
   <div id="runner-modal" class="modal" hidden><div class="modal-backdrop" data-close></div><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-name"><button class="close" data-close aria-label="Fechar">×</button><p class="eyebrow">RESULTADO INDIVIDUAL</p><div class="modal-title"><div><h2 id="modal-name">—</h2><p id="modal-bib">—</p></div><span id="modal-category" class="category-pill">—</span></div><div class="runner-grid"><div><span>Tempo oficial</span><strong id="modal-time">—</strong></div><div><span>Pace médio</span><strong id="modal-pace">—</strong></div><div><span>Colocação geral</span><strong id="modal-overall">—</strong></div><div><span>Colocação categoria</span><strong id="modal-category-place">—</strong></div></div><div class="modal-actions"><button id="share-btn" class="button primary">Compartilhar meu resultado</button><button id="download-card" class="button secondary">Baixar meu resultado</button><button id="download-certificate" class="button text-button">Baixar certificado em PDF</button></div></section></div>
   <div id="admin-modal" class="modal" hidden><div class="modal-backdrop" data-admin-close></div><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="admin-title"><button class="close" data-admin-close aria-label="Fechar">×</button><p class="eyebrow">ÁREA DA ORGANIZAÇÃO</p><h2 id="admin-title">Importar resultados</h2><p class="admin-help">A nova importação substitui todos os resultados anteriores.</p><div class="admin-login"><input id="admin-email" type="email" placeholder="E-mail administrativo" autocomplete="username" /><input id="admin-password" type="password" placeholder="Senha" autocomplete="current-password" /><button id="admin-login-button" class="button secondary">Entrar</button><button id="admin-logout-button" class="button text-button" hidden>Sair</button></div><label class="file-drop"><span>Selecionar arquivo JSON</span><input id="json-file" type="file" accept=".json,application/json" /></label><p id="import-status" class="import-status"></p><button id="apply-import" class="button primary" disabled>Substituir resultados</button><button id="clear-results" class="button text-button" disabled>Apagar todos os resultados</button></section></div>
   <canvas id="share-canvas" width="1080" height="1920" hidden></canvas>
-  <footer><div class="wrap"><span>Corrida M22 4K</span><span>Resultados oficiais · 2024</span><button id="admin-entry" class="admin-entry">Área da organização</button></div></footer>
+  <footer><div class="wrap"><span>Corrida M22 RUN</span><span>Resultados oficiais · 2026</span><button id="admin-entry" class="admin-entry">Área da organização</button></div></footer>
   <script src="supabase-config.js"></script>
   <script src="app.js?v=20261207"></script>
   <script src="admin.js?v=20261207"></script>

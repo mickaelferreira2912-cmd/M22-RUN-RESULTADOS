@@ -1,4 +1,4 @@
-# Corrida M22 4K · Resultados oficiais
+# Corrida M22 RUN · Resultados oficiais
 
 Site estático compatível com GitHub Pages. Os resultados são carregados de `resultados.json`; não há backend, login ou banco de dados.
 
