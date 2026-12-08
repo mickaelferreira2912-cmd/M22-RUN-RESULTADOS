@@ -23,6 +23,24 @@
       .admin-entry{display:inline-block;padding:10px 14px;margin-top:4px}
     }
   </style>
+  <style>
+    html,body{max-width:100%;overflow-x:hidden}
+    img,canvas{max-width:100%;height:auto}
+    .podium-card,.category-podium,.section-heading,.hero-copy{min-width:0}
+    table{table-layout:fixed}
+    th,td{overflow-wrap:anywhere}
+    @media(max-width:700px){
+      .hero{width:100%;overflow:hidden}
+      .hero h1{font-size:clamp(30px,10vw,48px);overflow-wrap:anywhere}
+      .hero-copy{max-width:100%;overflow-wrap:anywhere}
+      .section-heading h2,.category-podium-heading h3{overflow-wrap:anywhere}
+      .podium{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+      .podium-card{min-width:0;overflow:hidden}
+      th,td{padding-left:6px;padding-right:6px;font-size:11px}
+      th:nth-child(4),td:nth-child(4),th:nth-child(6),td:nth-child(6){display:none}
+      td strong{display:block;overflow-wrap:anywhere}
+    }
+  </style>
 </head>
 <body>
   <div id="site-loading" style="padding:24px;background:#0d3b2e;color:#fff;font:600 16px Arial,sans-serif;text-align:center">Carregando resultados...</div>
