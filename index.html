@@ -55,6 +55,12 @@
     }
   </style>
   <style>
+    @media(max-width:700px){
+      .section{padding-top:82px}
+      .section:first-of-type{scroll-margin-top:24px}
+    }
+  </style>
+  <style>
     .podium-card:not(.podium-empty){cursor:pointer;transition:transform .22s ease,box-shadow .22s ease;z-index:1}
     .podium-card:not(.podium-empty).podium-selected{animation:none!important;height:320px!important;min-height:320px!important;display:flex;flex-direction:column;justify-content:center;transform:scale(1.04)!important;z-index:4;box-shadow:0 16px 34px rgba(13,59,46,.28)}
     @media(max-width:700px){.podium-card:not(.podium-empty).podium-selected{height:270px!important;min-height:270px!important;transform:scale(1.02)!important}}
