@@ -56,8 +56,8 @@
   </style>
   <style>
     .podium-card:not(.podium-empty){cursor:pointer;transition:transform .22s ease,box-shadow .22s ease;z-index:1}
-    .podium-card:not(.podium-empty).podium-selected{scale:1.08;z-index:4;box-shadow:0 12px 28px rgba(13,59,46,.22)}
-    @media(max-width:700px){.podium-card:not(.podium-empty).podium-selected{scale:1.05}}
+    .podium-card:not(.podium-empty).podium-selected{animation:none!important;transform:scale(1.08)!important;z-index:4;box-shadow:0 12px 28px rgba(13,59,46,.22)}
+    @media(max-width:700px){.podium-card:not(.podium-empty).podium-selected{transform:scale(1.06)!important}}
   </style>
 </head>
 <body>
@@ -90,11 +90,12 @@
   <script src="admin.js?v=20261208c"></script>
   <script>
     const podiumRoot=document.querySelector('#podium');
-    podiumRoot.addEventListener('click',event=>{
+    const selectPodiumCard=event=>{
       const card=event.target.closest('.podium-card:not(.podium-empty)');
       document.querySelectorAll('.podium-card.podium-selected').forEach(item=>{if(item!==card)item.classList.remove('podium-selected')});
       if(card)card.classList.toggle('podium-selected');
-    });
+    };
+    podiumRoot.addEventListener('pointerup',selectPodiumCard);
     document.addEventListener('click',event=>{if(!event.target.closest('#podium'))document.querySelectorAll('.podium-card.podium-selected').forEach(item=>item.classList.remove('podium-selected'))});
   </script>
 </body></html>
